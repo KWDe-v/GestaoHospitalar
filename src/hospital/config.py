@@ -16,6 +16,19 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     log_json: bool = False
 
+    # Persistência (MongoDB)
+    mongo_url: str = "mongodb://localhost:27017"
+    mongo_db: str = "hospital"
+
+    # Autenticação (JWT)
+    jwt_secret: str = "change-me-please-32-bytes-minimum"
+    jwt_algorithm: str = "HS256"
+    access_token_ttl_seconds: int = 900
+
+    # Usuário administrador semeado quando a base está vazia.
+    admin_username: str = "admin"
+    admin_password: str = "admin123"
+
 
 @lru_cache
 def get_settings() -> Settings:

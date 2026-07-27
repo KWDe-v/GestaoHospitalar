@@ -2,7 +2,7 @@ import pytest
 
 pytest.importorskip("pydantic_settings")
 
-from hospital.config import get_settings  # noqa: E402
+from hospital.config import get_settings
 
 
 def test_settings_defaults() -> None:
